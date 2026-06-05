@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estoque VIU PRO 2.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #0ea5e9;
+  --primary-dark: #0369a1;
+  --accent: #38bdf8;
+  --bg: #0a0f1e;
+  --surface: #0f1729;
+  --surface2: #1a2540;
+  --surface3: #243050;
+  --border: rgba(56, 189, 248, 0.15);
+  --border2: rgba(56, 189, 248, 0.3);
+  --text: #e2eaf6;
+  --text-muted: #7a8faf;
+  --text-dim: #4a5c7a;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --mono: 'Space Mono', monospace;
+  --sans: 'DM Sans', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(14, 165, 233, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 80% 80%, rgba(56, 189, 248, 0.06) 0%, transparent 50%);
+}
+
+/* ── HEADER ── */
+header {
+  position: relative;
+  padding: 32px 40px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(14,165,233,0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.logo-icon {
+  width: 42px;
+  height: 42px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  box-shadow: 0 0 20px rgba(14,165,233,0.35);
+}
+.logo h1 {
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+}
+.logo span {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 300;
+  display: block;
+  margin-top: 2px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#userInfo {
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 6px 12px;
+  background: var(--surface2);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+#userInfo.authenticated {
+  color: var(--success);
+  border-color: rgba(34, 197, 94, 0.25);
+}
+
+/* ── LAYOUT ── */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px 40px 60px;
+  display: grid;
+  gap: 20px;
+}
+
+/* ── STATS ROW ── */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 22px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.stat-card:hover {
+  border-color: var(--border2);
+  transform: translateY(-2px);
+}
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  opacity: 0.6;
+}
+.stat-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+.stat-value {
+  font-family: var(--mono);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1;
+  text-shadow: 0 0 20px rgba(14,165,233,0.4);
+}
+.stat-sub {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-top: 6px;
+}
+
+/* ── MAIN GRID ── */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 20px;
+}
+@media (max-width: 900px) {
+  .main-grid { grid-template-columns: 1fr; }
+}
+
+/* ── CARDS ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+  transition: border-color 0.2s;
+}
+.card:hover { border-color: var(--border2); }
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.card-header h2 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: 0.01em;
+}
+.card-header .tag {
+  font-size: 11px;
+  font-family: var(--mono);
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(14,165,233,0.12);
+  color: var(--primary);
+  border: 1px solid rgba(14,165,233,0.2);
+}
+
+/* ── FORM ELEMENTS ── */
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+  margin-top: 16px;
+}
+label:first-child { margin-top: 0; }
+
+textarea, select, input[type="text"] {
+  width: 100%;
+  padding: 11px 14px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.6;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+  resize: vertical;
+}
+textarea:focus, select:focus, input[type="text"]:focus {
+  border-color: var(--primary);
+  background: var(--surface3);
+  box-shadow: 0 0 0 3px rgba(14,165,233,0.1);
+}
+textarea { min-height: 130px; }
+select { cursor: pointer; }
+select option { background: var(--surface2); }
+
+/* ── TIPO SCRIPT PILLS ── */
+.script-pills {
+  display: flex;
+  gap: 8px;
+  margin-top: 0;
+}
+.pill {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  color: var(--text-muted);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+}
+.pill:hover {
+  border-color: var(--border2);
+  color: var(--text);
+}
+.pill.active {
+  background: rgba(14,165,233,0.12);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* ── RESULT BOX ── */
+#resultado {
+  margin-top: 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  min-height: 120px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--text-muted);
+  white-space: pre-wrap;
+  word-break: break-all;
+  transition: border-color 0.2s;
+}
+#resultado.has-content {
+  color: var(--text);
+  border-color: rgba(14,165,233,0.25);
+}
+.result-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.result-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  font-weight: 500;
+}
+.result-count {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--success);
+  display: none;
+}
+.result-count.visible { display: block; }
+
+/* ── BUTTONS ── */
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 16px;
+}
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  color: var(--text-muted);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s;
+  white-space: nowrap;
+}
+.btn:hover {
+  border-color: var(--border2);
+  color: var(--text);
+  background: var(--surface3);
+}
+.btn:active { transform: scale(0.97); }
+.btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  border-color: transparent;
+  color: #fff;
+  grid-column: span 2;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 14px rgba(14,165,233,0.25);
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--accent), var(--primary));
+  color: #fff;
+  border-color: transparent;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(14,165,233,0.35);
+}
+.btn-danger {
+  border-color: rgba(239, 68, 68, 0.2);
+  color: var(--danger);
+}
+.btn-danger:hover {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: var(--danger);
+}
+
+/* ── AUTH CARD ── */
+.auth-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.btn-google {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.btn-google:hover {
+  border-color: var(--border2);
+  background: var(--surface3);
+}
+.btn-logout {
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(239,68,68,0.2);
+  background: transparent;
+  color: var(--danger);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.btn-logout:hover {
+  background: rgba(239,68,68,0.08);
+}
+
+/* ── RANKING ── */
+.ranking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rank-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: all 0.18s;
+}
+.rank-item:hover {
+  border-color: var(--border2);
+  transform: translateX(2px);
+}
+.rank-item.first {
+  border-color: rgba(245,158,11,0.3);
+  background: rgba(245,158,11,0.04);
+}
+.rank-pos {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-dim);
+  width: 22px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.rank-item.first .rank-pos { color: var(--warning); }
+.rank-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--surface3), var(--surface2));
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+.rank-name {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rank-count {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary);
+}
+.rank-bar-wrap {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--border);
+  border-radius: 0 0 12px 12px;
+  overflow: hidden;
+}
+.rank-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 2px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 30px 20px;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.empty-state .icon { font-size: 30px; margin-bottom: 10px; opacity: 0.5; }
+
+/* ── FILENAME ROW ── */
+.filename-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+}
+.filename-row input {
+  flex: 1;
+}
+.ext-badge {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 8px 10px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ── TOAST ── */
+.toast {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  padding: 14px 20px;
+  font-size: 13px;
+  color: var(--text);
+  font-weight: 500;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+  z-index: 999;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+.toast.success { border-color: rgba(34,197,94,0.3); }
+.toast.success .t-icon { color: var(--success); }
+
+/* ── ONT COUNT BADGE ── */
+.ont-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  background: rgba(14,165,233,0.1);
+  border: 1px solid rgba(14,165,233,0.2);
+  color: var(--primary);
+  margin-left: 8px;
+  display: none;
+}
+.ont-badge.visible { display: inline-flex; }
+
+/* ── DIVIDER ── */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 20px 0;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">📦</div>
+    <div>
+      <h1>ESTOQUE VIU PRO</h1>
+      <span>Versão 2.0 — Sistema de ONTs</span>
+    </div>
+  </div>
+  <div class="header-actions">
+    <div id="userInfo">Não autenticado</div>
+    <div style="font-size:11px; color:#4a5c7a; text-align:right; line-height:1.4; display:flex; flex-direction:column; align-items:flex-end; gap:2px;">
+      <span style="color:#0ea5e9; font-family:'Space Mono',monospace; font-size:10px; letter-spacing:0.08em;">RESTRITO</span>
+      <span>Apenas @viuinternet.com.br</span>
+    </div>
+    <button class="btn-google" id="loginBtn">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+      </svg>
+      Entrar com Google
+    </button>
+    <button class="btn-logout" id="logoutBtn">Sair</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-label">Meus Cadastros</div>
+      <div class="stat-value" id="meusCadastros">0</div>
+      <div class="stat-sub">cadastros realizados por você</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Total no Sistema</div>
+      <div class="stat-value" id="totalSistema">0</div>
+      <div class="stat-sub">cadastros de todos os usuários</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">ONTs Processadas</div>
+      <div class="stat-value" id="totalProcessadas">0</div>
+      <div class="stat-sub">nesta sessão</div>
+    </div>
+  </div>
+
+  <!-- Main Grid -->
+  <div class="main-grid">
+
+    <!-- Processor -->
+    <div class="card">
+      <div class="card-header">
+        <h2>Processador de ONTs</h2>
+        <span class="tag">FORMATAÇÃO</span>
+        <span class="ont-badge" id="ontBadge">0 ONTs</span>
+      </div>
+
+      <label>Dados de entrada</label>
+      <textarea id="entrada" placeholder="Cole aqui os dados das ONTs&#10;&#10;Formato esperado:&#10;MAC&#10;SERIAL&#10;FABRICANTE"></textarea>
+
+      <label>Tipo de script</label>
+      <div class="script-pills">
+        <button class="pill active" onclick="selectScript(this, 'CADASTRO DE ONT')">Cadastro de ONT</button>
+        <button class="pill" onclick="selectScript(this, 'CADASTRO DE ZTE')">Cadastro de ZTE</button>
+      </div>
+      <input type="hidden" id="tipoScript" value="CADASTRO DE ONT">
+
+      <div class="divider"></div>
+
+      <button class="btn btn-primary" onclick="formatar()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="13 2 13 9 20 9"/><path d="M3 15v4a2 2 0 002 2h14a2 2 0 002-2v-4"/><path d="M20 15l-7-7-7 7"/></svg>
+        Processar ONTs
+      </button>
+
+      <div class="actions" style="grid-template-columns:1fr 1fr 1fr; margin-top: 0; margin-top: 8px;">
+        <button class="btn" onclick="copiarTexto()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          Copiar
+        </button>
+        <button class="btn" onclick="baixarTXT()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Baixar TXT
+        </button>
+        <button class="btn btn-danger" onclick="limpar()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg>
+          Limpar
+        </button>
+      </div>
+
+      <label>Nome do arquivo</label>
+      <div class="filename-row">
+        <input type="text" id="nomeArquivo" placeholder="ex: ONTs_jan_2025">
+        <div class="ext-badge">.txt</div>
+      </div>
+
+      <div class="result-header" style="margin-top: 16px;">
+        <div class="result-label">Resultado</div>
+        <div class="result-count" id="resultCount">0 linhas</div>
+      </div>
+      <div id="resultado">Resultado aparecerá aqui após o processamento...</div>
+    </div>
+
+    <!-- Right column -->
+    <div style="display: flex; flex-direction: column; gap: 20px;">
+
+      <!-- Ranking -->
+      <div class="card">
+        <div class="card-header">
+          <h2>🏆 Ranking</h2>
+          <span class="tag">TOP 10</span>
+        </div>
+        <div class="ranking-list" id="ranking">
+          <div class="empty-state">
+            <div class="icon">🏅</div>
+            Conecte-se para ver o ranking
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick tips -->
+      <div class="card">
+        <div class="card-header">
+          <h2>💡 Dicas</h2>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px; font-size:13px; color:var(--text-muted); line-height:1.6;">
+          <div style="display:flex; gap:10px; align-items:flex-start;">
+            <span style="color:var(--primary); flex-shrink:0; font-weight:700;">01</span>
+            Cole MAC, Serial e Fabricante em linhas separadas para cada ONT.
+          </div>
+          <div style="display:flex; gap:10px; align-items:flex-start;">
+            <span style="color:var(--primary); flex-shrink:0; font-weight:700;">02</span>
+            Selecione o tipo de script antes de processar.
+          </div>
+          <div style="display:flex; gap:10px; align-items:flex-start;">
+            <span style="color:var(--primary); flex-shrink:0; font-weight:700;">03</span>
+            Use "Baixar TXT" para salvar o resultado com nome personalizado.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- Bloqueio de domínio -->
+<div id="bloqueioOverlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:1000; align-items:center; justify-content:center; backdrop-filter:blur(4px);">
+  <div style="background:#0f1729; border:1px solid rgba(239,68,68,0.4); border-radius:20px; padding:36px 40px; max-width:420px; width:90%; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,0.6);">
+    <div style="font-size:48px; margin-bottom:16px;">🚫</div>
+    <h2 style="font-family:'Space Mono',monospace; font-size:16px; color:#ef4444; margin-bottom:12px; letter-spacing:0.05em;">ACESSO NEGADO</h2>
+    <p style="color:#7a8faf; font-size:14px; line-height:1.7; margin-bottom:8px;">O e-mail <strong id="bloqueioEmail" style="color:#e2eaf6;"></strong> não pertence ao domínio autorizado.</p>
+    <p style="color:#4a5c7a; font-size:13px; margin-bottom:28px;">Use uma conta <strong style="color:#0ea5e9;">@viuinternet.com.br</strong> para acessar o sistema.</p>
+    <button id="fecharBloqueio" style="background:linear-gradient(135deg,#0ea5e9,#0369a1); color:#fff; border:none; padding:12px 28px; border-radius:10px; font-family:'DM Sans',sans-serif; font-size:14px; font-weight:600; cursor:pointer;">Entendido</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <span class="t-icon">✓</span>
+  <span class="t-msg"></span>
+</div>
+
+<script>
+let tipoScriptAtual = 'CADASTRO DE ONT';
+let sessionCount = 0;
+
+function selectScript(el, tipo) {
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  tipoScriptAtual = tipo;
+}
+
+function showToast(msg, type = 'success') {
+  const t = document.getElementById('toast');
+  t.querySelector('.t-msg').textContent = msg;
+  t.className = 'toast show ' + type;
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+window.formatar = function() {
+  // Bloqueia se não estiver autenticado
+  const userInfo = document.getElementById('userInfo');
+  if (!userInfo.classList.contains('authenticated')) {
+    showToast('Faça login com @viuinternet.com.br para processar', 'warn');
+    return;
+  }
+
+  const entrada = document.getElementById('entrada').value.trim();
+  if (!entrada) {
+    showToast('Cole os dados antes de processar', 'warn');
+    return;
+  }
+
+  const linhas = entrada.split('\n').map(l => l.trim()).filter(Boolean);
+  const grupos = [];
+  for (let i = 0; i < linhas.length; i += 3) {
+    if (linhas[i] && linhas[i+1] && linhas[i+2]) {
+      grupos.push({ mac: linhas[i], serial: linhas[i+1], fab: linhas[i+2] });
+    }
+  }
+
+  if (grupos.length === 0) {
+    showToast('Nenhuma ONT identificada no formato esperado', 'warn');
+    return;
+  }
+
+  let resultado = '';
+  grupos.forEach((g, idx) => {
+    if (tipoScriptAtual === 'CADASTRO DE ONT') {
+      resultado += `! ===== ONT ${String(idx+1).padStart(2,'0')} =====\n`;
+      resultado += `ont add mac-auth mac-address ${g.mac}\n`;
+      resultado += `ont add sn-auth serial-number ${g.serial}\n`;
+      resultado += `! Fabricante: ${g.fab}\n\n`;
+    } else {
+      resultado += `! ===== ZTE ONT ${String(idx+1).padStart(2,'0')} =====\n`;
+      resultado += `pon-onu-mng gpon-olt_1/1/1:1\n`;
+      resultado += ` mac-add mac-address ${g.mac}\n`;
+      resultado += ` sn-auth ${g.serial} omci ont-lineprofile-id 10\n`;
+      resultado += `! Fabricante: ${g.fab}\n\n`;
+    }
+  });
+
+  const el = document.getElementById('resultado');
+  el.textContent = resultado.trim();
+  el.classList.add('has-content');
+
+  sessionCount += grupos.length;
+  document.getElementById('totalProcessadas').textContent = sessionCount;
+
+  const badge = document.getElementById('ontBadge');
+  badge.textContent = grupos.length + ' ONTs';
+  badge.classList.add('visible');
+
+  const rc = document.getElementById('resultCount');
+  rc.textContent = resultado.trim().split('\n').length + ' linhas';
+  rc.classList.add('visible');
+
+  showToast(`${grupos.length} ONT${grupos.length > 1 ? 's' : ''} processada${grupos.length > 1 ? 's' : ''}!`);
+  if (window._salvarCadastro) window._salvarCadastro(grupos.length);
+}
+
+window.copiarTexto = function() {
+  const texto = document.getElementById('resultado').textContent;
+  if (!texto || texto.includes('Resultado aparecerá')) {
+    showToast('Nenhum resultado para copiar', 'warn');
+    return;
+  }
+  navigator.clipboard.writeText(texto).then(() => showToast('Copiado para a área de transferência!'));
+}
+
+window.baixarTXT = function() {
+  const texto = document.getElementById('resultado').textContent;
+  if (!texto || texto.includes('Resultado aparecerá')) {
+    showToast('Nenhum resultado para baixar', 'warn');
+    return;
+  }
+  let nome = document.getElementById('nomeArquivo').value || 'resultado';
+  if (!nome.endsWith('.txt')) nome += '.txt';
+  const blob = new Blob([texto], { type: 'text/plain' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = nome;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('Arquivo salvo: ' + nome);
+}
+
+window.limpar = function() {
+  document.getElementById('entrada').value = '';
+  const el = document.getElementById('resultado');
+  el.textContent = 'Resultado aparecerá aqui após o processamento...';
+  el.classList.remove('has-content');
+  document.getElementById('ontBadge').classList.remove('visible');
+  document.getElementById('resultCount').classList.remove('visible');
+  showToast('Campos limpos');
+}
+
+// Firebase auth buttons — replaced by module below
+</script>
+
+<script type="module">
+  import { initializeApp }           from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getAnalytics }            from "https://www.gstatic.com/firebasejs/10.12.0/firebase-analytics.js";
+  import {
+    getAuth, GoogleAuthProvider,
+    signInWithPopup, signOut, onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  import {
+    getDatabase, ref, get, set, update, onValue, child
+  } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey:            "AIzaSyBBeiyq8XYD89XI-ZgIJ5_XOoML7NbpHeA",
+    authDomain:        "cadastro-9fe0e.firebaseapp.com",
+    databaseURL:       "https://cadastro-9fe0e-default-rtdb.firebaseio.com",
+    projectId:         "cadastro-9fe0e",
+    storageBucket:     "cadastro-9fe0e.firebasestorage.app",
+    messagingSenderId: "714714723397",
+    appId:             "1:714714723397:web:293118a3b0565c4118df2c",
+    measurementId:     "G-84MHFM0941"
+  };
+
+  const app      = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+  const auth     = getAuth(app);
+  const db       = getDatabase(app);
+  const provider = new GoogleAuthProvider();
+
+  const DOMINIO_PERMITIDO = 'viuinternet.com.br';
+
+  function dominioBloqueado(user) {
+    return !user.email.endsWith('@' + DOMINIO_PERMITIDO);
+  }
+
+  function mostrarBloqueio(email) {
+    const overlay = document.getElementById('bloqueioOverlay');
+    document.getElementById('bloqueioEmail').textContent = email;
+    overlay.style.display = 'flex';
+  }
+
+  document.getElementById('fecharBloqueio')?.addEventListener('click', () => {
+    document.getElementById('bloqueioOverlay').style.display = 'none';
+  });
+
+  // ── AUTH ──────────────────────────────────────────
+  document.getElementById('loginBtn').addEventListener('click', async () => {
+    try {
+      const result = await signInWithPopup(auth, provider);
+      if (dominioBloqueado(result.user)) {
+        await signOut(auth);
+        mostrarBloqueio(result.user.email);
+      }
+    } catch (e) {
+      if (e.code !== 'auth/popup-closed-by-user') {
+        showToast('Erro ao entrar: ' + e.message, 'warn');
+      }
+    }
+  });
+
+  document.getElementById('logoutBtn').addEventListener('click', async () => {
+    await signOut(auth);
+    document.getElementById('userInfo').textContent = 'Não autenticado';
+    document.getElementById('userInfo').classList.remove('authenticated');
+    document.getElementById('meusCadastros').textContent = '0';
+    document.getElementById('totalSistema').textContent  = '0';
+    document.getElementById('ranking').innerHTML =
+      '<div class="empty-state"><div class="icon">🏅</div>Conecte-se para ver o ranking</div>';
+    showToast('Sessão encerrada');
+  });
+
+  // ── AUTH STATE ────────────────────────────────────
+  onAuthStateChanged(auth, async (user) => {
+    const info = document.getElementById('userInfo');
+    if (user) {
+      // Bloqueia domínios não autorizados
+      if (dominioBloqueado(user)) {
+        await signOut(auth);
+        mostrarBloqueio(user.email);
+        return;
+      }
+
+      info.textContent = user.displayName || user.email;
+      info.classList.add('authenticated');
+
+      // Garante que o usuário existe no banco
+      const userRef = ref(db, 'usuarios/' + user.uid);
+      const snap = await get(userRef);
+      if (!snap.exists()) {
+        await set(userRef, { nome: user.displayName || user.email, cadastros: 0 });
+      }
+
+      // Escuta mudanças em tempo real nos próprios dados
+      onValue(userRef, (s) => {
+        document.getElementById('meusCadastros').textContent = s.val()?.cadastros ?? 0;
+      });
+
+      // Escuta ranking em tempo real
+      const todosRef = ref(db, 'usuarios');
+      onValue(todosRef, (s) => {
+        const dados = s.val() || {};
+        let total = 0;
+        const lista = Object.values(dados).map(u => {
+          total += u.cadastros || 0;
+          return { nome: u.nome, cadastros: u.cadastros || 0 };
+        });
+        document.getElementById('totalSistema').textContent = total;
+        lista.sort((a, b) => b.cadastros - a.cadastros);
+        renderRanking(lista);
+      });
+
+    } else {
+      info.textContent = 'Não autenticado';
+      info.classList.remove('authenticated');
+    }
+  });
+
+  // ── RANKING ───────────────────────────────────────
+  function renderRanking(lista) {
+    const container = document.getElementById('ranking');
+    if (!lista.length) {
+      container.innerHTML = '<div class="empty-state"><div class="icon">🏅</div>Nenhum cadastro ainda</div>';
+      return;
+    }
+    const medals = ['🥇','🥈','🥉'];
+    container.innerHTML = lista.slice(0, 10).map((u, i) => `
+      <div class="rank-item ${i === 0 ? 'first' : ''}">
+        <div class="rank-pos">${medals[i] ?? '#' + (i+1)}</div>
+        <div class="rank-avatar">${u.nome.charAt(0).toUpperCase()}</div>
+        <div class="rank-name">${u.nome}</div>
+        <div class="rank-count">${u.cadastros}</div>
+      </div>
+    `).join('');
+  }
+
+  // ── SALVAR CADASTROS ──────────────────────────────
+  window._salvarCadastro = async (qtd) => {
+    const user = auth.currentUser;
+    if (!user) return;
+    const userRef = ref(db, 'usuarios/' + user.uid);
+    const snap = await get(userRef);
+    const atual = snap.val()?.cadastros || 0;
+    await update(userRef, { cadastros: atual + qtd });
+  };
+</script>
+</body>
+</html>
