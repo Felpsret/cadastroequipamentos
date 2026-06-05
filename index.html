@@ -549,6 +549,98 @@ select option { background: var(--surface2); }
 .toast.success { border-color: rgba(34,197,94,0.3); }
 .toast.success .t-icon { color: var(--success); }
 
+/* ── APAGAR BUTTON ── */
+.btn-apagar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(239,68,68,0.25);
+  background: transparent;
+  color: #ef4444;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s;
+  width: 100%;
+  justify-content: center;
+}
+.btn-apagar:hover {
+  background: rgba(239,68,68,0.08);
+  border-color: rgba(239,68,68,0.45);
+}
+.btn-apagar:active { transform: scale(0.97); }
+.btn-apagar:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ── CONFIRM MODAL ── */
+#confirmModal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+#confirmModal.show { display: flex; }
+.confirm-box {
+  background: #0f1729;
+  border: 1px solid rgba(239,68,68,0.35);
+  border-radius: 20px;
+  padding: 32px 36px;
+  max-width: 380px;
+  width: 90%;
+  text-align: center;
+}
+.confirm-box h3 {
+  font-family: 'Space Mono', monospace;
+  font-size: 15px;
+  color: #ef4444;
+  margin-bottom: 10px;
+  letter-spacing: 0.04em;
+}
+.confirm-box p {
+  color: #7a8faf;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+.confirm-box p strong { color: #e2eaf6; }
+.confirm-btns {
+  display: flex;
+  gap: 10px;
+}
+.confirm-btns button {
+  flex: 1;
+  padding: 11px;
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.btn-cancelar {
+  background: transparent;
+  border: 1px solid rgba(56,189,248,0.2);
+  color: #7a8faf;
+}
+.btn-cancelar:hover { background: rgba(56,189,248,0.06); color: #e2eaf6; }
+.btn-confirmar {
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  border: none;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(239,68,68,0.25);
+}
+.btn-confirmar:hover { opacity: 0.9; transform: translateY(-1px); }
+
 /* ── ONT COUNT BADGE ── */
 .ont-badge {
   display: inline-flex;
@@ -571,6 +663,157 @@ select option { background: var(--surface2); }
   height: 1px;
   background: var(--border);
   margin: 20px 0;
+}
+
+/* ── TABS ── */
+.tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--surface2);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 24px;
+  border: 1px solid var(--border);
+}
+.tab-btn {
+  flex: 1;
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s;
+  white-space: nowrap;
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active {
+  background: var(--surface3);
+  color: var(--primary);
+  border: 1px solid var(--border2);
+}
+
+/* ── DASHBOARD ── */
+.dashboard-section { display: none; }
+.dashboard-section.active { display: block; }
+
+.month-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.month-selector select {
+  flex: 1;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 13px;
+  padding: 9px 12px;
+  outline: none;
+  cursor: pointer;
+}
+.month-selector select:focus { border-color: var(--primary); }
+
+.dash-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.dash-stat {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  text-align: center;
+}
+.dash-stat-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+.dash-stat-value {
+  font-family: var(--mono);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.chart-wrap {
+  position: relative;
+  height: 220px;
+  margin-bottom: 20px;
+}
+
+.employee-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.employee-table th {
+  text-align: left;
+  padding: 8px 10px;
+  color: var(--text-dim);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+  border-bottom: 1px solid var(--border);
+}
+.employee-table td {
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+.employee-table tr:last-child td { border-bottom: none; }
+.employee-table tr:hover td { background: var(--surface2); }
+.emp-rank { color: var(--text-dim); font-family: var(--mono); font-size: 12px; }
+.emp-count { font-family: var(--mono); font-weight: 700; color: var(--primary); }
+.emp-bar-cell { width: 100px; }
+.emp-bar-bg {
+  height: 6px;
+  background: var(--surface3);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.emp-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+.no-data {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.no-data .nd-icon { font-size: 36px; margin-bottom: 10px; opacity: 0.5; }
+
+/* ── CROSS TABLE ── */
+.cross-table th {
+  white-space: nowrap;
+  font-size: 11px;
+  padding: 10px 10px;
+}
+.cross-table td {
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.cross-table tbody tr:hover td {
+  background: #1a2540;
+}
+.cross-table tbody tr:hover td[style*="sticky"] {
+  background: #1a2540 !important;
 }
 </style>
 </head>
@@ -611,6 +854,10 @@ select option { background: var(--surface2); }
       <div class="stat-label">Meus Cadastros</div>
       <div class="stat-value" id="meusCadastros">0</div>
       <div class="stat-sub">cadastros realizados por você</div>
+      <button class="btn-apagar" id="btnApagarCadastro" onclick="apagarUmCadastro()" title="Apagar 1 cadastro do seu total">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg>
+        Apagar 1 cadastro
+      </button>
     </div>
     <div class="stat-card">
       <div class="stat-label">Total no Sistema</div>
@@ -721,6 +968,68 @@ select option { background: var(--surface2); }
     </div>
   </div>
 
+</div>
+
+  <!-- Dashboard -->
+  <div class="card" style="margin-top:0;">
+    <div class="card-header">
+      <h2>📊 Dashboard Mensal</h2>
+      <span class="tag">HISTÓRICO</span>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('grafico')">Gráfico Geral</button>
+      <button class="tab-btn" onclick="switchTab('detalhado')">Por Funcionário</button>
+    </div>
+
+    <!-- Gráfico geral -->
+    <div class="dashboard-section active" id="tab-grafico">
+      <div class="dash-stats">
+        <div class="dash-stat">
+          <div class="dash-stat-label">Melhor Mês</div>
+          <div class="dash-stat-value" id="dashMelhorMes">—</div>
+        </div>
+        <div class="dash-stat">
+          <div class="dash-stat-label">Média Mensal</div>
+          <div class="dash-stat-value" id="dashMedia">0</div>
+        </div>
+        <div class="dash-stat">
+          <div class="dash-stat-label">Total Acumulado</div>
+          <div class="dash-stat-value" id="dashTotal">0</div>
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="chartMensal"></canvas>
+      </div>
+    </div>
+
+    <!-- Por funcionário -->
+    <div class="dashboard-section" id="tab-detalhado">
+      <div id="tabelaFuncionarios">
+        <div class="no-data"><div class="nd-icon">📅</div>Faça login para ver os dados</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Confirm modal -->
+<div id="confirmModal">
+  <div class="confirm-box">
+    <div style="font-size:40px; margin-bottom:14px;">🗑️</div>
+    <h3>APAGAR CADASTROS</h3>
+    <p>Quantos cadastros deseja remover do seu total?<br><span style="color:#4a5c7a; font-size:12px;">Você tem <strong id="modalTotalAtual" style="color:#0ea5e9;">0</strong> cadastros</span></p>
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:24px; justify-content:center;">
+      <button onclick="ajustarQtd(-1)" style="width:36px;height:36px;border-radius:8px;border:1px solid rgba(239,68,68,0.3);background:transparent;color:#ef4444;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;">−</button>
+      <input type="number" id="qtdApagar" min="1" value="1"
+        style="width:80px;text-align:center;font-family:'Space Mono',monospace;font-size:22px;font-weight:700;color:#e2eaf6;background:#1a2540;border:1px solid rgba(56,189,248,0.25);border-radius:10px;padding:8px 6px;outline:none;">
+      <button onclick="ajustarQtd(1)" style="width:36px;height:36px;border-radius:8px;border:1px solid rgba(56,189,248,0.25);background:transparent;color:#0ea5e9;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;">+</button>
+    </div>
+    <div class="confirm-btns">
+      <button class="btn-cancelar" onclick="fecharConfirm()">Cancelar</button>
+      <button class="btn-confirmar" onclick="confirmarApagar()">Apagar</button>
+    </div>
+  </div>
 </div>
 
 <!-- Bloqueio de domínio -->
@@ -845,9 +1154,65 @@ window.limpar = function() {
   showToast('Campos limpos');
 }
 
+window.apagarUmCadastro = function() {
+  const userInfo = document.getElementById('userInfo');
+  if (!userInfo.classList.contains('authenticated')) {
+    showToast('Faça login para usar esta função', 'warn');
+    return;
+  }
+  const atual = parseInt(document.getElementById('meusCadastros').textContent) || 0;
+  if (atual <= 0) {
+    showToast('Você não tem cadastros para apagar', 'warn');
+    return;
+  }
+  document.getElementById('modalTotalAtual').textContent = atual;
+  const input = document.getElementById('qtdApagar');
+  input.value = 1;
+  input.max = atual;
+  document.getElementById('confirmModal').classList.add('show');
+}
+
+window.ajustarQtd = function(delta) {
+  const input = document.getElementById('qtdApagar');
+  const atual = parseInt(document.getElementById('meusCadastros').textContent) || 0;
+  let val = (parseInt(input.value) || 1) + delta;
+  if (val < 1) val = 1;
+  if (val > atual) val = atual;
+  input.value = val;
+}
+
+window.fecharConfirm = function() {
+  document.getElementById('confirmModal').classList.remove('show');
+}
+
+window.confirmarApagar = async function() {
+  const qtd = parseInt(document.getElementById('qtdApagar').value) || 1;
+  const atual = parseInt(document.getElementById('meusCadastros').textContent) || 0;
+  if (qtd > atual) {
+    showToast('Quantidade maior que o total disponível', 'warn');
+    return;
+  }
+  document.getElementById('confirmModal').classList.remove('show');
+  if (window._apagarCadastrosFirebase) {
+    await window._apagarCadastrosFirebase(qtd);
+  }
+}
+
+// ── TABS ──
+window.switchTab = function(tab) {
+  document.querySelectorAll('.tab-btn').forEach((b,i) => {
+    b.classList.toggle('active', (i===0 && tab==='grafico') || (i===1 && tab==='detalhado'));
+  });
+  document.getElementById('tab-grafico').classList.toggle('active', tab==='grafico');
+  document.getElementById('tab-detalhado').classList.toggle('active', tab==='detalhado');
+  if (tab === 'grafico' && window._renderChart) window._renderChart();
+  if (tab === 'detalhado' && window.renderTabela) window.renderTabela();
+}
+
 // Firebase auth buttons — replaced by module below
 </script>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script type="module">
   import { initializeApp }           from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
   import { getAnalytics }            from "https://www.gstatic.com/firebasejs/10.12.0/firebase-analytics.js";
@@ -944,6 +1309,9 @@ window.limpar = function() {
         document.getElementById('meusCadastros').textContent = s.val()?.cadastros ?? 0;
       });
 
+      // Verifica reset mensal
+      await verificarResetMensal(user);
+
       // Escuta ranking em tempo real
       const todosRef = ref(db, 'usuarios');
       onValue(todosRef, (s) => {
@@ -957,6 +1325,9 @@ window.limpar = function() {
         lista.sort((a, b) => b.cadastros - a.cadastros);
         renderRanking(lista);
       });
+
+      // Carrega histórico para o dashboard
+      await carregarHistorico();
 
     } else {
       info.textContent = 'Não autenticado';
@@ -990,6 +1361,239 @@ window.limpar = function() {
     const snap = await get(userRef);
     const atual = snap.val()?.cadastros || 0;
     await update(userRef, { cadastros: atual + qtd });
+  };
+
+  // ── APAGAR CADASTROS ──────────────────────────────
+  window._apagarCadastrosFirebase = async (qtd) => {
+    const user = auth.currentUser;
+    if (!user) return;
+    const userRef = ref(db, 'usuarios/' + user.uid);
+    const snap = await get(userRef);
+    const atual = snap.val()?.cadastros || 0;
+    const novo = Math.max(0, atual - qtd);
+    await update(userRef, { cadastros: novo });
+    const removidos = atual - novo;
+    showToast(`${removidos} cadastro${removidos > 1 ? 's' : ''} removido${removidos > 1 ? 's' : ''}!`);
+  };
+
+  // ── RESET MENSAL ───────────────────────────────────
+  function mesAtual() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+  }
+
+  function mesLabel(key) {
+    const [ano, mes] = key.split('-');
+    const nomes = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+    return nomes[parseInt(mes)-1] + '/' + ano.slice(2);
+  }
+
+  async function verificarResetMensal(user) {
+    const ctrlRef = ref(db, 'controle/ultimoReset');
+    const snap = await get(ctrlRef);
+    const ultimo = snap.val() || '';
+    const agora = mesAtual();
+    if (ultimo === agora) return; // já resetou esse mês
+
+    // Buscar todos os usuários e salvar no histórico
+    const usersSnap = await get(ref(db, 'usuarios'));
+    const dados = usersSnap.val() || {};
+    const mesAnterior = ultimo || agora; // fallback se nunca resetou
+
+    // Salvar histórico do mês anterior
+    const updates = {};
+    Object.entries(dados).forEach(([uid, u]) => {
+      if ((u.cadastros || 0) > 0) {
+        updates[`historico/${mesAnterior}/${uid}`] = {
+          nome: u.nome,
+          cadastros: u.cadastros || 0
+        };
+      }
+      // Zera o mês atual
+      updates[`usuarios/${uid}/cadastros`] = 0;
+    });
+    updates[`controle/ultimoReset`] = agora;
+
+    await update(ref(db), updates);
+    showToast('Novo mês iniciado! Histórico salvo 📅');
+  }
+
+  // ── DASHBOARD ──────────────────────────────────────
+  let chartInstance = null;
+  let historicoGlobal = {};
+
+  async function carregarHistorico() {
+    const snap = await get(ref(db, 'historico'));
+    historicoGlobal = snap.val() || {};
+
+    // Preenche select de meses
+    const sel = document.getElementById('mesSelecionado');
+    const meses = Object.keys(historicoGlobal).sort().reverse();
+    sel.innerHTML = '<option value="">Selecione um mês...</option>';
+    meses.forEach(m => {
+      const opt = document.createElement('option');
+      opt.value = m;
+      opt.textContent = mesLabel(m);
+      sel.appendChild(opt);
+    });
+
+    // Calcula stats gerais
+    const totaisPorMes = meses.map(m => {
+      const total = Object.values(historicoGlobal[m] || {}).reduce((s, u) => s + (u.cadastros||0), 0);
+      return { mes: m, total };
+    });
+
+    if (totaisPorMes.length) {
+      const melhor = totaisPorMes.reduce((a,b) => a.total > b.total ? a : b);
+      const media = Math.round(totaisPorMes.reduce((s,m) => s + m.total, 0) / totaisPorMes.length);
+      const acumulado = totaisPorMes.reduce((s,m) => s + m.total, 0);
+      document.getElementById('dashMelhorMes').textContent = mesLabel(melhor.mes);
+      document.getElementById('dashMedia').textContent = media;
+      document.getElementById('dashTotal').textContent = acumulado;
+    }
+
+    window._renderChart = () => renderChart(totaisPorMes);
+    renderChart(totaisPorMes);
+    window.renderTabela();
+  }
+
+  function renderChart(totaisPorMes) {
+    const ctx = document.getElementById('chartMensal');
+    if (!ctx) return;
+    if (chartInstance) chartInstance.destroy();
+
+    const labels = totaisPorMes.map(m => mesLabel(m.mes)).reverse();
+    const data   = totaisPorMes.map(m => m.total).reverse();
+
+    chartInstance = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [{
+          label: 'Cadastros',
+          data,
+          backgroundColor: 'rgba(14,165,233,0.25)',
+          borderColor: '#0ea5e9',
+          borderWidth: 2,
+          borderRadius: 8,
+          borderSkipped: false,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#0f1729',
+            borderColor: 'rgba(56,189,248,0.3)',
+            borderWidth: 1,
+            titleColor: '#0ea5e9',
+            bodyColor: '#e2eaf6',
+            padding: 12,
+            callbacks: {
+              label: ctx => ` ${ctx.parsed.y} cadastros`
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { color: 'rgba(56,189,248,0.06)' },
+            ticks: { color: '#7a8faf', font: { family: "'Space Mono'" , size: 11 } }
+          },
+          y: {
+            grid: { color: 'rgba(56,189,248,0.06)' },
+            ticks: { color: '#7a8faf', font: { family: "'Space Mono'", size: 11 }, precision: 0 },
+            beginAtZero: true
+          }
+        }
+      }
+    });
+  }
+
+  window.renderTabela = function() {
+    const container = document.getElementById('tabelaFuncionarios');
+    const meses = Object.keys(historicoGlobal).sort();
+    if (!meses.length) {
+      container.innerHTML = '<div class="no-data"><div class="nd-icon">📅</div>Nenhum histórico disponível ainda</div>';
+      return;
+    }
+
+    // Coletar todos os funcionários únicos
+    const funcionarios = {};
+    meses.forEach(m => {
+      Object.values(historicoGlobal[m] || {}).forEach(u => {
+        if (!funcionarios[u.nome]) funcionarios[u.nome] = { nome: u.nome, total: 0 };
+      });
+    });
+
+    // Preencher dados por mês
+    meses.forEach(m => {
+      Object.values(historicoGlobal[m] || {}).forEach(u => {
+        if (funcionarios[u.nome]) {
+          funcionarios[u.nome][m] = u.cadastros || 0;
+          funcionarios[u.nome].total += u.cadastros || 0;
+        }
+      });
+    });
+
+    // Totais por mês
+    const totaisMes = {};
+    meses.forEach(m => {
+      totaisMes[m] = Object.values(historicoGlobal[m] || {}).reduce((s,u) => s + (u.cadastros||0), 0);
+    });
+
+    const funcs = Object.values(funcionarios).sort((a,b) => b.total - a.total);
+    const medals = ['🥇','🥈','🥉'];
+    const mesLabels = meses.map(m => {
+      const [ano, mes] = m.split('-');
+      const nomes = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+      return nomes[parseInt(mes)-1] + '/' + ano.slice(2);
+    });
+
+    const maxTotal = funcs[0]?.total || 1;
+
+    container.innerHTML = \`
+      <div style="overflow-x:auto; -webkit-overflow-scrolling:touch;">
+        <table class="employee-table cross-table">
+          <thead>
+            <tr>
+              <th style="min-width:28px; position:sticky; left:0; background:#0f1729; z-index:2;">#</th>
+              <th style="min-width:140px; position:sticky; left:28px; background:#0f1729; z-index:2;">Funcionário</th>
+              \${mesLabels.map((ml, i) => \`<th style="text-align:center; min-width:72px;">\${ml}</th>\`).join('')}
+              <th style="text-align:center; min-width:80px; color:#0ea5e9;">Total</th>
+              <th style="min-width:100px;"></th>
+            </tr>
+          </thead>
+          <tbody>
+            \${funcs.map((f, i) => \`
+              <tr>
+                <td class="emp-rank" style="position:sticky; left:0; background:#0f1729;">\${medals[i] ?? i+1}</td>
+                <td style="font-weight:500; position:sticky; left:28px; background:#0f1729; white-space:nowrap;">\${f.nome.split(' ')[0]}</td>
+                \${meses.map(m => {
+                  const val = f[m] || 0;
+                  const isMax = val > 0 && val === Math.max(...funcs.map(ff => ff[m]||0));
+                  return \`<td style="text-align:center; font-family:'Space Mono',monospace; font-size:12px; \${isMax ? 'color:#0ea5e9; font-weight:700;' : val === 0 ? 'color:#4a5c7a;' : 'color:#e2eaf6;'}">\${val || '—'}</td>\`;
+                }).join('')}
+                <td class="emp-count" style="text-align:center;">\${f.total}</td>
+                <td class="emp-bar-cell">
+                  <div class="emp-bar-bg">
+                    <div class="emp-bar-fill" style="width:\${Math.round((f.total/maxTotal)*100)}%"></div>
+                  </div>
+                </td>
+              </tr>
+            \`).join('')}
+            <tr style="border-top: 2px solid rgba(56,189,248,0.2);">
+              <td style="position:sticky;left:0;background:#0f1729;"></td>
+              <td style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:#4a5c7a; font-weight:600; position:sticky;left:28px;background:#0f1729;">Total</td>
+              \${meses.map(m => \`<td style="text-align:center; font-family:'Space Mono',monospace; font-size:12px; font-weight:700; color:#38bdf8;">\${totaisMes[m]||0}</td>\`).join('')}
+              <td style="text-align:center; font-family:'Space Mono',monospace; font-weight:700; color:#38bdf8;">\${funcs.reduce((s,f)=>s+f.total,0)}</td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    \`;
   };
 </script>
 </body>
