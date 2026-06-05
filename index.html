@@ -785,19 +785,8 @@ window.formatar = function() {
   }
 
   let resultado = '';
-  grupos.forEach((g, idx) => {
-    if (tipoScriptAtual === 'CADASTRO DE ONT') {
-      resultado += `! ===== ONT ${String(idx+1).padStart(2,'0')} =====\n`;
-      resultado += `ont add mac-auth mac-address ${g.mac}\n`;
-      resultado += `ont add sn-auth serial-number ${g.serial}\n`;
-      resultado += `! Fabricante: ${g.fab}\n\n`;
-    } else {
-      resultado += `! ===== ZTE ONT ${String(idx+1).padStart(2,'0')} =====\n`;
-      resultado += `pon-onu-mng gpon-olt_1/1/1:1\n`;
-      resultado += ` mac-add mac-address ${g.mac}\n`;
-      resultado += ` sn-auth ${g.serial} omci ont-lineprofile-id 10\n`;
-      resultado += `! Fabricante: ${g.fab}\n\n`;
-    }
+  grupos.forEach((g) => {
+    resultado += `${g.mac};${g.serial};${g.fab}\n`;
   });
 
   const el = document.getElementById('resultado');
